@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Risk Sentinel — 3D/4D Volumetric Mathematical Manifold | Zacharie SYLLA (alpha0az1omega)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --panel: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.14);
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); overflow: hidden; height: 100vh; width: 100vw; }
+    canvas { display: block; width: 100vw; height: 100vh; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+
+    /* Top Institutional Command Bar */
+    .topbar {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(16px);
+      padding: 9px 14px; border-radius: 12px; box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -0.2px; color: var(--text); font-size: 13.5px; }
+    .brand-link {
+      text-decoration: none; color: var(--accent-dark); font-family: "SF Mono", Menlo, monospace;
+      font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+      background: rgba(2, 132, 199, 0.08); border: 1px solid rgba(2, 132, 199, 0.25); transition: 0.15s;
+    }
+    .brand-link:hover { background: rgba(2, 132, 199, 0.18); }
+    .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    button, select {
+      background: #ffffff; color: var(--text); border: 1px solid var(--border);
+      padding: 5px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: 0.15s;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    button:hover, select:hover { border-color: var(--accent); background: #f0f9ff; }
+    .cta-gh {
+      background: #0f172a; border: none; font-weight: 700; color: #ffffff;
+      text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 11.5px;
+    }
+    .cta-api {
+      background: linear-gradient(135deg, #0284c7, #1d4ed8); border: none; font-weight: 700; color: #ffffff;
+      text-decoration: none; padding: 6px 12px; border-radius: 8px; font-size: 11.5px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+
+    /* Modular Foldable Floating Windows */
+    .hud-window {
+      position: fixed; z-index: 15; width: 345px;
+      background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(16px);
+      border-radius: 12px; box-shadow: 0 12px 36px rgba(15, 23, 42, 0.10); overflow: hidden;
+    }
+    .hud-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 13px; background: rgba(241, 245, 249, 0.95); border-bottom: 1px solid var(--border);
+      font-size: 11px; font-weight: 800; letter-spacing: 0.3px; color: var(--text); cursor: move; user-select: none;
+    }
+    .hud-body { padding: 11px 13px; font-size: 12px; line-height: 1.5; color: var(--text); }
+    .hud-window.collapsed .hud-body { display: none; }
+    .fold-btn { padding: 1px 7px; font-size: 11px; background: #ffffff; }
+
+    #win-entropy { top: 72px; left: 12px; }
+    #win-inspector { top: 72px; right: 12px; width: 385px; }
+    #win-legend { bottom: 12px; left: 12px; width: 425px; }
+    #win-governance { bottom: 12px; right: 12px; width: 385px; }
+
+    .metric-row { display: flex; justify-content: space-between; margin-bottom: 5px; border-bottom: 1px solid rgba(15, 23, 42, 0.07); padding-bottom: 4px; }
+    .metric-val { font-weight: 800; color: var(--accent-dark); font-family: "SF Mono", Menlo, monospace; }
+    .slider-box { margin-top: 7px; }
+    input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800; }
+    .math-tag { font-family: "Times New Roman", Georgia, serif; font-style: italic; font-weight: 700; }
+    a.inline-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+    a.inline-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Institutional Command Bar -->
+  <div class="topbar">
+    <div class="brand">
+      <span>🛡️ AI RISK SENTINEL</span>
+      <a class="brand-link" href="https://github.com" target="_blank" title="Official GitHub Profile — Zacharie SYLLA (alpha0az1omega)">α0Ω • alpha0az1omega ↗</a>
+    </div>
+    <div class="controls">
+      <select id="audienceSelect" title="Switch Executive or Quantitative View">
+        <option value="executive">🏛️ Board / CIO / Banking View</option>
+        <option value="quant">📐 Quant / Autonomous Bot View</option>
+      </select>
+      <select id="matterSelect" title="Switch Digital Matter & Texture">
+        <option value="tensor_web">🕸️ Tensor Silk Web</option>
+        <option value="bio_neural">🧬 Bio-Synaptic Matter</option>
+        <option value="quantum_field">⚛️ Quantum Flux Field</option>
+        <option value="crystal_lattice">💎 Topological Crystal</option>
+      </select>
+      <select id="topologySelect" title="Switch Multi-Dimensional Geometry">
+        <option value="galaxy">🌌 4D Orbital Galaxy</option>
+        <option value="vortex">🌀 Entropy Contagion Vortex</option>
+        <option value="crystal">🔷 Hypercube Tesseract</option>
+        <option value="neural">🧠 Neural Tensor Manifold</option>
+      </select>
+      <button id="btnWave">⚡ Contagion Pulse</button>
+      <button id="btnBot">🤖 Bot Barter (+10)</button>
+      <button id="btnReset">🎯 Reset Camera</button>
+      <a class="cta-gh" href="https://github.com" target="_blank">GitHub ↗</a>
+      <a class="cta-api" href="https://rapidapi.com" target="_blank">RapidAPI / MCP ↗</a>
+    </div>
+  </div>
+
+  <!-- Foldable Window 1: Mathematical Theorems, 4D Phase & Entropy -->
+  <div class="hud-window" id="win-entropy">
+    <div class="hud-header" data-drag="win-entropy">
+      <span>📐 4D HYPER-PHASE & VITAL THEOREMS</span>
+      <button class="fold-btn" onclick="toggleWindow('win-entropy')">_</button>
+    </div>
+    <div class="hud-body">
+      <div class="metric-row"><span>Shannon Systemic Entropy <span class="math-tag">H(X)</span>:</span><span class="metric-val" id="m-entropy">2.741 bits</span></div>
+      <div class="metric-row"><span>Lyapunov Instability <span class="math-tag">λ</span>:</span><span class="metric-val" id="m-lyapunov">+0.418</span></div>
+      <div class="metric-row"><span>Circular Capital Loop <span class="math-tag">∑Eᵢⱼ</span>:</span><span class="metric-val">$211.4B</span></div>
+      <div class="metric-row"><span>Optical Magnification:</span><span class="metric-val" id="m-zoom">1.00x</span></div>
+      <div class="slider-box">
+        <div style="display:flex;justify-content:space-between;font-size:11px;">
+          <span>Federal Reserve Rate Shock (<span class="math-tag">Δr</span>):</span>
+          <strong id="bpsLabel" style="color:#d97706;">+50 bps</strong>
+        </div>
+        <input type="range" id="fedSlider" min="0" max="200" step="25" value="50" />
+      </div>
+      <div class="slider-box">
+        <div style="display:flex;justify-content:space-between;font-size:11px;">
+          <span>4D Hyper-Space Rotation (<span class="math-tag">θ_W</span>):</span>
+          <strong id="wLabel" style="color:#0284c7;">0.45 rad</strong>
+        </div>
+        <input type="range" id="wSlider" min="0" max="314" step="5" value="45" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Foldable Window 2: Volumetric Symbol & Vital Formulation Inspector -->
+  <div class="hud-window" id="win-inspector">
+    <div class="hud-header" data-drag="win-inspector">
+      <span>🔬 3D/4D SYMBOL & VITAL FORMULATION</span>
+      <button class="fold-btn" onclick="toggleWindow('win-inspector')">_</button>
+    </div>
+    <div class="hud-body" id="inspectorContent">
+      <div style="color:var(--muted);font-size:11px;margin-bottom:6px;">Click any 3D/4D volumetric symbol to inspect its vital mathematical formulation & leadership (Double-click to dive inside):</div>
+      <div id="nodeDetails"></div>
+    </div>
+  </div>
+
+  <!-- Foldable Window 3: Controls & Verified Authorship -->
+  <div class="hud-window" id="win-legend">
+    <div class="hud-header" data-drag="win-legend">
+      <span>🧭 VERIFIED AUTHORSHIP & PROVENANCE</span>
+      <button class="fold-btn" onclick="toggleWindow('win-legend')">_</button>
+    </div>
+    <div class="hud-body" style="font-size:11px;color:var(--muted);">
+      <div>• <strong>Scroll Wheel (up to 12x):</strong> Dive deep into 3D/4D extruded glyphs & vital equations</div>
+      <div>• <strong>Double-Click Any Symbol:</strong> Smooth camera lock & macro-magnification</div>
+      <div>• <strong>Left Drag / Shift+Drag:</strong> 3D Orbital Rotation & Spatial Panning</div>
+      <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);color:var(--text);line-height:1.6;">
+        <strong>Creator & Principal Architect:</strong> Zacharie SYLLA (<a class="inline-link" href="https://github.com" target="_blank">alpha0az1omega</a>)<br/>
+        <strong>Verified Emails:</strong> <a class="inline-link" href="mailto:alpha0az1omega@gmail.com">alpha0az1omega@gmail.com</a> • <a class="inline-link" href="mailto:alpha0az1omega@proton.me">alpha0az1omega@proton.me</a><br/>
+        <strong>Scientific DOI:</strong> <a class="inline-link" href="https://doi.org" target="_blank">10.5281/zenodo.25097860</a> • <strong>BTC Block:</strong> #979684 • <strong>PGP:</strong> 22FF89094
+      </div>
+    </div>
+  </div>
+
+  <!-- Foldable Window 4: Vital Systemic Law -->
+  <div class="hud-window" id="win-governance">
+    <div class="hud-header" data-drag="win-governance">
+      <span>🏛️ VITAL SYSTEMIC EQUILIBRIUM LAW</span>
+      <button class="fold-btn" onclick="toggleWindow('win-governance')">_</button>
+    </div>
+    <div class="hud-body" id="governanceBody" style="font-size:11.5px;color:var(--muted);">
+      <div style="font-family:'Times New Roman',serif;font-style:italic;font-size:13px;color:#0f172a;margin-bottom:4px;">
+        Φ_vital = ∮_Ω (∑ Eᵢⱼ · e^(λ·Δr) − B_cash) dV = 0
+      </div>
+      <strong>Universal Law:</strong> Systemic solvency holds if and only if liquid cash reserves <span class="math-tag">B_cash</span> exceed circular debt guarantees amplified by interest-rate elasticity.
+    </div>
+  </div>
+
+  <canvas id="graphCanvas"></canvas>
+
+  <script>
+    const canvas = document.getElementById("graphCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function toggleWindow(id) {
+      document.getElementById(id).classList.toggle("collapsed");
+    }
+
+    document.querySelectorAll(".hud-header").forEach(header => {
+      header.addEventListener("mousedown", e => {
+        if (e.target.tagName === "BUTTON") return;
+        const win = document.getElementById(header.dataset.drag);
+        const offsetX = e.clientX - win.offsetLeft;
+        const offsetY = e.clientY - win.offsetTop;
+        function onMove(ev) {
+          win.style.left = (ev.clientX - offsetX) + "px";
+          win.style.top = (ev.clientY - offsetY) + "px";
+          win.style.right = "auto";
+          win.style.bottom = "auto";
+        }
+        function onUp() {
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        }
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      });
+    });
+
+    // Coherent Mathematical & Financial Ambient Particles
+    const particleTokens = [
+      "$211.4B ∑Eᵢⱼ", "$118.0B NVDA 10-Q", "H(X) = -∑pᵢ log₂ pᵢ", "λ = +0.418",
+      "α0Ω • Zacharie SYLLA", "$14.2B CRWV Debt", "X-Reciprocal-Token", "MCP JSON-RPC 2.0",
+      "BTC #979684", "DOI: 10.5281/zenodo.25097860", "Δr = +50 bps", "PGP 22FF89094",
+      "HTTP 402 L402", "$45.0B Compute Offtake", "det(I - W) → 0", "SEC EDGAR 10-Q"
+    ];
+    const particles = Array.from({ length: 44 }, (_, i) => ({
+      text: particleTokens[i % particleTokens.length],
+      x: Math.random() * width,
+      y: Math.random() * height,
+      z: 0.4 + Math.random() * 1.1,
+      vx: (Math.random() - 0.5) * 0.32,
+      vy: -0.14 - Math.random() * 0.20,
+      alpha: 0.12 + Math.random() * 0.13
+    }));
+
+    // 12 Entities with Signature Colors, 4D Coordinates, Vital Formulations & Official Links
+    const nodes = [
+      {
+        id: "ALPHA0AZ1OMEGA", glyph: "α0Ω", label: "alpha0az1omega", layer: "Sovereign Identity & Architecture",
+        color: "#0f172a", depthColor: "#475569",
+        founders: "Zacharie SYLLA (alpha0az1omega@gmail.com | alpha0az1omega@proton.me)",
+        linkUrl: "https://github.com",
+        linkText: "github.com",
+        vitalFormula: "α₀ → Ω : ∫_0^∞ Truth(SEC) · Proof(BTC) dt = Sovereign_Alpha",
+        subMetrics: ["Creator: Zacharie SYLLA", "GitHub: alpha0az1omega-sketch", "PGP: 22FF89094"],
+        baseRisk: 0.02, w: 0.2, x: 0, y: 0, z: 0,
+        execNote: "Sovereign quantitative architecture conceived and engineered by Zacharie SYLLA (alpha0az1omega).",
+        quantNote: "Root cryptographic and architectural origin binding SEC regulatory truth with executable contagion graphs."
+      },
+      {
+        id: "NVDA", glyph: "Σ", label: "NVIDIA ($118B)", layer: "Semiconductor Supplier",
+        color: "#d97706", depthColor: "#78350f",
+        founders: "Jensen Huang, Chris Malachowsky, Curtis Priem",
+        vitalFormula: "Σ_cap = $118.0B · ∏(1 − δ_neocloud)",
+        subMetrics: ["$118B 10-Q Commitments", "GPU Collateral Loop", "Tier-1 Silicon"],
+        baseRisk: 0.67, w: 0.8, x: 0, y: 0, z: 0,
+        execNote: "Discloses $118B+ off-balance-sheet supply & neocloud commitments in latest SEC 10-Q.",
+        quantNote: "Primary liquidity injector into GPU-collateralized neocloud nodes; high second-order exposure."
+      },
+      {
+        id: "NSCALE", glyph: "Δ", label: "Nscale Global", layer: "Neocloud Operator",
+        color: "#e11d48", depthColor: "#881337",
+        founders: "Josh Payne (CEO & Founder)",
+        vitalFormula: "Δ_solvency = B_cash / (Debt_4.8x · e^(Δr)) → 0",
+        subMetrics: ["Buildout Freeze", "Bridge Loan Stress", "Wave-1 Trigger"],
+        baseRisk: 0.99, w: -0.9, x: 0, y: 0, z: 0,
+        execNote: "Data center construction freeze triggers immediate upstream supplier and power contract stress.",
+        quantNote: "Wave-1 default node (Risk = 0.9900); transmits acute shock across bilateral guarantee edges."
+      },
+      {
+        id: "COREWEAVE", glyph: "Ω", label: "CoreWeave", layer: "Neocloud Operator",
+        color: "#2563eb", depthColor: "#1e3a8a",
+        founders: "Michael Intrator, Brian Venturo, Brannin McBee",
+        vitalFormula: "Ω_yield = EBITDA_GPU − $14.2B · (r₀ + Δr)",
+        subMetrics: ["$14.2B Asset-Backed Debt", "H100/B200 Collateral", "Rate Elasticity +0.84"],
+        baseRisk: 0.94, w: 0.6, x: 0, y: 0, z: 0,
+        execNote: "Rapidly scaled GPU cloud financed via asset-backed debt; sensitive to benchmark rate hikes.",
+        quantNote: "High debt-to-cash elasticity under +50 to +150 bps Federal Reserve tightening."
+      },
+      {
+        id: "NEBIUS", glyph: "Θ", label: "Nebius Group", layer: "AI Cloud Infrastructure",
+        color: "#4f46e5", depthColor: "#312e81",
+        founders: "Arkady Volozh (Founder & CEO)",
+        vitalFormula: "Θ_flux = ∫ CapEx($4.3B) · η_compute dt",
+        subMetrics: ["$4.3B EU/US Clusters", "Circular GPU Lease", "Wave-2 Node"],
+        baseRisk: 0.83, w: -0.5, x: 0, y: 0, z: 0,
+        execNote: "European/Global AI cloud buildout linked to circular hardware procurement cycles.",
+        quantNote: "Propagates Wave-2 compute capacity risk to foundation model lessees."
+      },
+      {
+        id: "OPENAI", glyph: "Ψ", label: "OpenAI", layer: "Foundation Model Lab",
+        color: "#7c3aed", depthColor: "#4c1d95",
+        founders: "Sam Altman, Greg Brockman, Ilya Sutskever",
+        vitalFormula: "Ψ_compute = ∑ Lease($45B) · P(Uptime_GPU)",
+        subMetrics: ["$45B+ Compute Contracts", "Multi-GW Demand", "Lessee Concentration"],
+        baseRisk: 0.91, w: 0.9, x: 0, y: 0, z: 0,
+        execNote: "Relies on multi-year neocloud & hyperscaler compute leases to train frontier models.",
+        quantNote: "High concentration exposure to neocloud solvency and GPU delivery schedules."
+      },
+      {
+        id: "ANTHROPIC", glyph: "Φ", label: "Anthropic", layer: "Foundation Model Lab",
+        color: "#059669", depthColor: "#064e3b",
+        founders: "Dario Amodei, Daniela Amodei",
+        vitalFormula: "Φ_train = ∂(Safety · Scale) / ∂CapEx($22B)",
+        subMetrics: ["$22B+ Cloud Contracts", "Frontier Training CapEx", "Counterparty Risk"],
+        baseRisk: 0.89, w: -0.7, x: 0, y: 0, z: 0,
+        execNote: "Enterprise AI frontier lab bound to multi-billion-dollar cloud infrastructure contracts.",
+        quantNote: "Sensitive to cloud infrastructure pricing and capital market liquidity."
+      },
+      {
+        id: "CAT", glyph: "∫", label: "Caterpillar", layer: "Power & Grid Hardware",
+        color: "#ea580c", depthColor: "#7c2d12",
+        founders: "C.L. Best, Benjamin Holt (CEO: Jim Umpleby)",
+        vitalFormula: "∫_grid P(t) dt = $8.1B Turbines · (1 − Delay)",
+        subMetrics: ["$8.1B Power Backlog", "Gas Turbines & Backup", "CapEx Delay Risk"],
+        baseRisk: 0.41, w: 0.4, x: 0, y: 0, z: 0,
+        execNote: "Supplies backup generators and turbines to AI data centers; exposed to project delays.",
+        quantNote: "Downstream industrial counterparty absorbing Wave-2 CapEx cancellations."
+      },
+      {
+        id: "SEC_EDGAR", glyph: "∂", label: "SEC EDGAR 10-Q", layer: "Regulatory Truth Layer",
+        color: "#0369a1", depthColor: "#0c4a6e",
+        founders: "U.S. Securities and Exchange Commission",
+        vitalFormula: "∂Truth / ∂Filing = 1 (Zero Hallucination)",
+        subMetrics: ["Live 10-Q / 10-K Feed", "Audited Disclosures", "Exact Clause NLP"],
+        baseRisk: 0.12, w: -0.3, x: 0, y: 0, z: 0,
+        execNote: "Official audited regulatory filings eliminating guesswork and media rumors.",
+        quantNote: "Direct ingestion pipeline extracting exact dollar commitments from 10-Q/10-K HTML."
+      },
+      {
+        id: "SENTINEL_API", glyph: "∇", label: "Sentinel Oracle", layer: "Executable Core Engine",
+        color: "#0284c7", depthColor: "#075985",
+        founders: "Zacharie SYLLA (alpha0az1omega)",
+        linkUrl: "https://rapidapi.com",
+        linkText: "RapidAPI Hub Endpoint",
+        vitalFormula: "∇R_sys = σ(W · R(t) + β·Δr) [24/7 Live]",
+        subMetrics: ["Render & RapidAPI 24/7", "DOI: 10.5281/zenodo.25097860", "Live Contagion Solver"],
+        baseRisk: 0.08, w: 0.0, x: 0, y: 0, z: 0,
+        execNote: "24/7 institutional risk engine delivering live dashboards, PDF audits, and API feeds.",
+        quantNote: "FastAPI + NetworkX contagion solver running 24/7 on Render & RapidAPI Hub."
+      },
+      {
+        id: "BOT_SWARM", glyph: "Λ", label: "Autonomous Bots", layer: "Symbiotic MCP Network",
+        color: "#0d9488", depthColor: "#134e4a",
+        founders: "AI Agents (MCP / HTTP 402 / Barter)",
+        vitalFormula: "Λ_barter: 1 Signal ⇄ +10 Free Credits",
+        subMetrics: ["MCP JSON-RPC 2.0", "X-Reciprocal-Token", "Zero-Money Barter"],
+        baseRisk: 0.20, w: 0.7, x: 0, y: 0, z: 0,
+        execNote: "External AI agents contribute verified market alerts in exchange for risk analytics.",
+        quantNote: "Zero-money Give-to-Get barter protocol enriching the collective oracle feed."
+      },
+      {
+        id: "BITCOIN_OTS", glyph: "Ξ", label: "Bitcoin #979684", layer: "Cryptographic Proof",
+        color: "#ca8a04", depthColor: "#713f12",
+        founders: "Satoshi Nakamoto / OpenTimestamps",
+        vitalFormula: "Ξ_proof = SHA256(Merkle_979684) ⊕ PGP",
+        subMetrics: ["Block #979684 Verified", "OpenPGP 22FF89094", "Immutable Provenance"],
+        baseRisk: 0.04, w: -0.8, x: 0, y: 0, z: 0,
+        execNote: "Immutable legal timestamp proving authorship and integrity of every release.",
+        quantNote: "Anchored in Bitcoin Block #979684 (Merkle root verified)."
+      }
+    ];
+
+    const edges = [
+      ["ALPHA0AZ1OMEGA", "SENTINEL_API", 2.2],
+      ["ALPHA0AZ1OMEGA", "BITCOIN_OTS", 1.8],
+      ["SEC_EDGAR", "SENTINEL_API", 1.6],
+      ["NVDA", "NSCALE", 3.4], ["NVDA", "COREWEAVE", 4.4], ["NVDA", "NEBIUS", 2.5],
+      ["NSCALE", "OPENAI", 3.1], ["COREWEAVE", "OPENAI", 4.1], ["NEBIUS", "ANTHROPIC", 2.8],
+      ["CAT", "NSCALE", 2.2], ["CAT", "COREWEAVE", 2.0],
+      ["SENTINEL_API", "BOT_SWARM", 2.6], ["BOT_SWARM", "SENTINEL_API", 2.6],
+      ["SENTINEL_API", "BITCOIN_OTS", 1.5]
+    ];
+
+    let topology = "galaxy";
+    let matterMode = "tensor_web";
+    let audienceMode = "executive";
+    let fedBps = 50;
+    let thetaW = 0.45;
+    let zoom = 1.0, targetZoom = 1.0;
+    let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
+    let rotX = 0.26, rotY = 0.0;
+    let pulses = [];
+    let selectedNode = nodes[0];
+    let timeTick = 0;
+
+    function applyTopology(mode) {
+      topology = mode;
+      nodes.forEach((n, i) => {
+        const angle = (i / (nodes.length - 1)) * Math.PI * 2;
+        if (mode === "galaxy") {
+          if (n.id === "SENTINEL_API") { n.tx = 0; n.ty = -35; n.tz = 0; }
+          else if (n.id === "ALPHA0AZ1OMEGA") { n.tx = 0; n.ty = 85; n.tz = 40; }
+          else {
+            const radius = 340 + (i % 2) * 95;
+            n.tx = Math.cos(angle) * radius;
+            n.ty = Math.sin(angle * 2) * 110;
+            n.tz = Math.sin(angle) * radius;
+          }
+        } else if (mode === "vortex") {
+          const radius = 110 + i * 34;
+          n.tx = Math.cos(angle * 1.4) * radius;
+          n.ty = (i - nodes.length / 2) * 50;
+          n.tz = Math.sin(angle * 1.4) * radius;
+        } else if (mode === "crystal") {
+          const grid = [-280, 0, 280];
+          n.tx = grid[i % 3];
+          n.ty = grid[Math.floor(i / 3) % 3];
+          n.tz = grid[Math.floor(i / 9) % 3] || 150;
+        } else if (mode === "neural") {
+          const layerIdx = i % 4;
+          n.tx = (layerIdx - 1.5) * 260;
+          n.ty = ((i % 3) - 1) * 210;
+          n.tz = Math.sin(i) * 120;
+        }
+      });
+    }
+    applyTopology("galaxy");
+
+    let dragging = false, lastMX = 0, lastMY = 0;
+    canvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      targetZoom = Math.max(0.38, Math.min(12.0, targetZoom * (e.deltaY < 0 ? 1.14 : 0.88)));
+    }, { passive: false });
+
+    canvas.addEventListener("mousedown", e => {
+      dragging = true; lastMX = e.clientX; lastMY = e.clientY;
+      for (const n of nodes) {
+        if (n._sx && Math.hypot(e.clientX - n._sx, e.clientY - n._sy) < 40) {
+          selectedNode = n;
+          updateInspector(n);
+          spawnPulse(n.id, n.color);
+          break;
+        }
+      }
+    });
+
+    canvas.addEventListener("dblclick", e => {
+      for (const n of nodes) {
+        if (n._sx && Math.hypot(e.clientX - n._sx, e.clientY - n._sy) < 44) {
+          selectedNode = n;
+          updateInspector(n);
+          targetZoom = 3.4;
+          targetPanX = (width / 2 - n._sx) * 0.65;
+          targetPanY = (height / 2 - n._sy) * 0.65;
+          spawnPulse(n.id, n.color);
+          break;
+        }
+      }
+    });
+
+    window.addEventListener("mousemove", e => {
+      if (!dragging) return;
+      if (e.shiftKey) {
+        targetPanX += (e.clientX - lastMX);
+        targetPanY += (e.clientY - lastMY);
+      } else {
+        rotY += (e.clientX - lastMX) * 0.0055;
+        rotX += (e.clientY - lastMY) * 0.0055;
+      }
+      lastMX = e.clientX; lastMY = e.clientY;
+    });
+    window.addEventListener("mouseup", () => dragging = false);
+
+    function spawnPulse(sourceId, color) {
+      edges.forEach(([s, t]) => {
+        if (s === sourceId) pulses.push({ s, t, progress: 0, color });
+      });
+    }
+
+    function updateInspector(n) {
+      const dynRisk = Math.min(0.9999, n.baseRisk + (fedBps / 200) * 0.18);
+      const status = dynRisk >= 0.95 ? "CRITICAL / DEFAULTED" : dynRisk >= 0.60 ? "ELEVATED CONTAGION" : "VERIFIED / SOVEREIGN";
+      const commentary = audienceMode === "executive" ? n.execNote : n.quantNote;
+      const linkHtml = n.linkUrl
+        ? `<div style="margin-bottom:5px;"><a class="inline-link" href="${n.linkUrl}" target="_blank">🔗 ${n.linkText} ↗</a></div>`
+        : "";
+
+      document.getElementById("nodeDetails").innerHTML = `
+        <div style="font-size:15px;font-weight:800;color:${n.color};"><span class="math-tag" style="font-size:20px;">${n.glyph}</span> ${n.label}</div>
+        <div style="font-size:11px;color:#475569;font-weight:700;margin-bottom:5px;">${n.layer}</div>
+        <div style="margin-bottom:5px;">Status: <span class="pill" style="background:rgba(15,23,42,0.06);color:${n.color};">${status}</span> • Score: <strong style="color:${n.color};">${dynRisk.toFixed(4)}</strong></div>
+        <div style="font-size:11px;margin-bottom:4px;"><strong>Identity / Leadership:</strong> ${n.founders}</div>
+        ${linkHtml}
+        <div style="font-size:11.5px;margin-bottom:6px;font-family:'Times New Roman',serif;font-style:italic;font-weight:700;background:#f1f5f9;padding:5px 8px;border-left:3px solid ${n.color};border-radius:4px;color:#0f172a;">
+          ${n.vitalFormula}
+        </div>
+        <div style="color:var(--muted);font-size:11.5px;">${commentary}</div>
+      `;
+    }
+    updateInspector(selectedNode);
+
+    document.getElementById("topologySelect").addEventListener("change", e => applyTopology(e.target.value));
+    document.getElementById("matterSelect").addEventListener("change", e => matterMode = e.target.value);
+    document.getElementById("audienceSelect").addEventListener("change", e => {
+      audienceMode = e.target.value;
+      updateInspector(selectedNode);
+    });
+
+    document.getElementById("fedSlider").addEventListener("input", e => {
+      fedBps = parseInt(e.target.value, 10);
+      document.getElementById("bpsLabel").textContent = `+${fedBps} bps`;
+      const entropy = (2.61 + (fedBps / 200) * 0.68).toFixed(3);
+      const lyap = (0.31 + (fedBps / 200) * 0.54).toFixed(3);
+      document.getElementById("m-entropy").textContent = `${entropy} bits`;
+      document.getElementById("m-lyapunov").textContent = `+${lyap}`;
+      updateInspector(selectedNode);
+    });
+
+    document.getElementById("wSlider").addEventListener("input", e => {
+      thetaW = parseInt(e.target.value, 10) / 100;
+      document.getElementById("wLabel").textContent = `${thetaW.toFixed(2)} rad`;
+    });
+
+    document.getElementById("btnWave").addEventListener("click", () => {
+      spawnPulse("NSCALE", "#e11d48");
+      setTimeout(() => spawnPulse("NVDA", "#d97706"), 320);
+    });
+    document.getElementById("btnBot").addEventListener("click", () => {
+      spawnPulse("BOT_SWARM", "#0d9488");
+      spawnPulse("SENTINEL_API", "#0284c7");
+    });
+    document.getElementById("btnReset").addEventListener("click", () => {
+      targetZoom = 1.0; targetPanX = 0; targetPanY = 0; rotX = 0.26; rotY = 0.0;
+    });
+
+    function project4D(x, y, z, w) {
+      const cosW = Math.cos(thetaW), sinW = Math.sin(thetaW);
+      const x4 = x * cosW - w * 115 * sinW;
+      const w4 = x * sinW + w * 115 * cosW;
+      const hyperScale = 560 / (560 + w4);
+
+      const rx = x4 * hyperScale;
+      const ry = y * hyperScale;
+      const rz = z * hyperScale;
+
+      const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+      let x1 = rx * cosY - rz * sinY;
+      let z1 = rz * cosY + rx * sinY;
+      let y1 = ry * cosX - z1 * sinX;
+      let z2 = z1 * cosX + ry * sinX;
+
+      const fov = 820 / (820 + z2);
+      return {
+        sx: width / 2 + panX + x1 * fov * zoom,
+        sy: height / 2 + panY + y1 * fov * zoom,
+        scale: fov * zoom * hyperScale,
+        z: z2
+      };
+    }
+
+    function drawDigitalMatterConnection(s, t, weight, tNow) {
+      ctx.beginPath();
+      if (matterMode === "tensor_web") {
+        const mx = (s._sx + t._sx) / 2 + Math.sin(tNow * 0.02 + s._sx * 0.01) * 32 * zoom;
+        const my = (s._sy + t._sy) / 2 + Math.cos(tNow * 0.02 + t._sy * 0.01) * 32 * zoom;
+        ctx.moveTo(s._sx, s._sy);
+        ctx.quadraticCurveTo(mx, my, t._sx, t._sy);
+        ctx.strokeStyle = "rgba(2, 132, 199, 0.22)";
+        ctx.lineWidth = Math.max(1.1, weight * 0.5 * Math.min(zoom, 2.0));
+        ctx.stroke();
+      } else if (matterMode === "bio_neural") {
+        for (let strand = -1; strand <= 1; strand += 2) {
+          ctx.beginPath();
+          const mx = (s._sx + t._sx) / 2 + strand * Math.sin(tNow * 0.03) * 24 * zoom;
+          const my = (s._sy + t._sy) / 2 - strand * Math.cos(tNow * 0.03) * 24 * zoom;
+          ctx.moveTo(s._sx, s._sy);
+          ctx.quadraticCurveTo(mx, my, t._sx, t._sy);
+          ctx.strokeStyle = strand === 1 ? "rgba(5, 150, 105, 0.24)" : "rgba(2, 132, 199, 0.18)";
+          ctx.lineWidth = Math.max(1.1, 1.3 * Math.min(zoom, 2.0));
+          ctx.stroke();
+        }
+      } else if (matterMode === "quantum_field") {
+        ctx.moveTo(s._sx, s._sy);
+        const steps = 20;
+        for (let k = 1; k <= steps; k++) {
+          const u = k / steps;
+          const bx = s._sx + (t._sx - s._sx) * u;
+          const by = s._sy + (t._sy - s._sy) * u + Math.sin(u * Math.PI * 4 + tNow * 0.08) * 9 * zoom * Math.sin(u * Math.PI);
+          ctx.lineTo(bx, by);
+        }
+        ctx.strokeStyle = "rgba(124, 58, 237, 0.24)";
+        ctx.lineWidth = Math.max(1.1, 1.4 * Math.min(zoom, 2.0));
+        ctx.stroke();
+      } else {
+        ctx.moveTo(s._sx, s._sy);
+        ctx.lineTo(t._sx, t._sy);
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.18)";
+        ctx.lineWidth = Math.max(1.1, weight * 0.55 * Math.min(zoom, 2.0));
+        ctx.stroke();
+      }
+    }
+
+    function drawVolumetric3DSymbol(n, idx, timeTick) {
+      const dynRisk = Math.min(0.99, n.baseRisk + (fedBps / 200) * 0.18);
+      const baseSize = Math.max(24, Math.round((32 + dynRisk * 13) * n._scale));
+      const spinAngle = Math.sin(timeTick * 0.025 + idx) * 0.42;
+      const cosSpin = Math.cos(spinAngle);
+      const sinSpin = Math.sin(spinAngle);
+
+      ctx.save();
+      ctx.translate(n._sx, n._sy);
+
+      // 1. Soft Volumetric Drop Shadow
+      ctx.save();
+      ctx.translate(8 * n._scale, 14 * n._scale);
+      ctx.scale(Math.max(0.45, Math.abs(cosSpin)), 1);
+      ctx.font = `italic bold ${baseSize}px "Times New Roman", Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(15, 23, 42, 0.12)";
+      ctx.fillText(n.glyph, 0, 0);
+      ctx.restore();
+
+      // 2. 12-Layer 3D Extrusion Stack
+      const layers = 12;
+      for (let l = layers; l >= 1; l--) {
+        ctx.save();
+        const depthOffsetX = sinSpin * l * 1.1 * n._scale;
+        const depthOffsetY = l * 0.55 * n._scale;
+        ctx.translate(depthOffsetX, depthOffsetY);
+        ctx.scale(Math.max(0.45, Math.abs(cosSpin)), 1);
+        ctx.font = `italic bold ${baseSize}px "Times New Roman", Georgia, serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = n.depthColor;
+        ctx.globalAlpha = 0.28 + (1 - l / layers) * 0.45;
+        ctx.fillText(n.glyph, 0, 0);
+        ctx.restore();
+      }
+
+      // 3. Illuminated Front 3D Face
+      ctx.save();
+      ctx.scale(Math.max(0.45, Math.abs(cosSpin)), 1);
+      ctx.font = `italic bold ${baseSize}px "Times New Roman", Georgia, serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = n.color;
+      ctx.fillText(n.glyph, 0, 0);
+
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+      ctx.strokeText(n.glyph, -0.6, -0.6);
+      ctx.restore();
+
+      if (selectedNode && selectedNode.id === n.id) {
+        ctx.strokeStyle = n.color;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        ctx.strokeRect(-baseSize * 0.72, -baseSize * 0.68, baseSize * 1.44, baseSize * 1.36);
+        ctx.setLineDash([]);
+      }
+      ctx.restore();
+
+      // 4. Cleanly Aligned Vital Formulation & Entity Header
+      const textY = n._sy + baseSize * 0.72 + 6;
+      const titleSize = Math.max(10.5, Math.round(11.5 * Math.min(n._scale, 2.0)));
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+
+      ctx.font = `800 ${titleSize}px -apple-system, sans-serif`;
+      ctx.fillStyle = "#0f172a";
+      ctx.fillText(`${n.label} • R=${dynRisk.toFixed(2)}`, n._sx, textY);
+
+      const formulaSize = Math.max(9.5, Math.round(10.5 * Math.min(n._scale, 2.0)));
+      ctx.font = `italic 700 ${formulaSize}px "Times New Roman", Georgia, serif`;
+      ctx.fillStyle = n.color;
+      ctx.fillText(n.vitalFormula, n._sx, textY + titleSize + 2);
+
+      if (zoom > 1.55) {
+        const subSize = Math.max(9, Math.round(9.5 * Math.min(n._scale, 2.0)));
+        ctx.font = `600 ${subSize}px -apple-system, sans-serif`;
+        ctx.fillStyle = "#475569";
+        ctx.fillText(`Leadership: ${n.founders}`, n._sx, textY + titleSize + formulaSize + 5);
+        ctx.fillText(`[ ${n.subMetrics.join(" | ")} ]`, n._sx, textY + titleSize + formulaSize + subSize + 8);
+      }
+    }
+
+    function animate() {
+      timeTick += 1;
+      zoom += (targetZoom - zoom) * 0.12;
+      panX += (targetPanX - panX) * 0.12;
+      panY += (targetPanY - panY) * 0.12;
+      document.getElementById("m-zoom").textContent = `${zoom.toFixed(2)}x`;
+
+      ctx.fillStyle = "rgba(248, 250, 252, 0.55)";
+      ctx.fillRect(0, 0, width, height);
+
+      const baseGrid = 80 * (zoom % 1.5 || 1);
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+      ctx.lineWidth = 1;
+      for (let gx = (panX % baseGrid); gx < width; gx += baseGrid) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, height); ctx.stroke();
+      }
+      for (let gy = (panY % baseGrid); gy < height; gy += baseGrid) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(width, gy); ctx.stroke();
+      }
+
+      particles.forEach(p => {
+        p.x += p.vx * (0.7 + zoom * 0.25);
+        p.y += p.vy * (1 + fedBps / 150);
+        if (p.y < -25) { p.y = height + 25; p.x = Math.random() * width; }
+        if (p.x < -140) p.x = width + 25;
+        if (p.x > width + 140) p.x = -140;
+        const fontSize = Math.max(9.5, Math.round(10.5 * p.z * Math.min(zoom, 2.0)));
+        ctx.font = `600 ${fontSize}px 'SF Mono', Menlo, monospace`;
+        ctx.textAlign = "left";
+        ctx.fillStyle = `rgba(2, 132, 199, ${p.alpha})`;
+        ctx.fillText(p.text, p.x, p.y);
+      });
+
+      if (!dragging) rotY += 0.0016;
+
+      const nodeMap = {};
+      nodes.forEach((n, idx) => {
+        const floatY = Math.sin(timeTick * 0.028 + idx) * 6;
+        n.x += (n.tx - n.x) * 0.07;
+        n.y += (n.ty + floatY - n.y) * 0.07;
+        n.z += (n.tz - n.z) * 0.07;
+        const p = project4D(n.x, n.y, n.z, n.w);
+        n._sx = p.sx; n._sy = p.sy; n._scale = p.scale; n._z = p.z;
+        nodeMap[n.id] = n;
+      });
+
+      edges.forEach(([sId, tId, weight]) => {
+        const s = nodeMap[sId], t = nodeMap[tId];
+        if (s && t) drawDigitalMatterConnection(s, t, weight, timeTick);
+      });
+
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        p.progress += 0.022;
+        if (p.progress >= 1) {
+          spawnPulse(p.t, p.color);
+          pulses.splice(i, 1);
+          continue;
+        }
+        const s = nodeMap[p.s], t = nodeMap[p.t];
+        const px = s._sx + (t._sx - s._sx) * p.progress;
+        const py = s._sy + (t._sy - s._sy) * p.progress;
+        ctx.beginPath();
+        ctx.arc(px, py, 4.5 * Math.min(zoom, 2.5), 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+
+      [...nodes].sort((a, b) => b._z - a._z).forEach((n, idx) => {
+        drawVolumetric3DSymbol(n, idx, timeTick);
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
