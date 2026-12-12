@@ -5,7 +5,7 @@
 
 [![3D/4D Live Manifold](https://shields.io)](https://alpha0az1omega-sketch.github.io/ai-risk-sentinel-showcase/)
 [![RapidAPI Marketplace](https://shields.io)](https://rapidapi.comalpha0az1omegasketch/api/ai-risk-sentinel-systemic-contagion-sec-10-q-api/)
-[![Zenodo CERN DOI](https://shields.io)](https://doi.org10.5281/zenodo.25097860)
+[![Zenodo CERN DOI](https://shields.io)](https://doi.org/10.5281/zenodo.25097860)
 [![OpenPGP Verified](https://shields.io)](#3-cryptographic-provenance--immutability)
 [![Bitcoin Anchored](https://shields.io)](#3-cryptographic-provenance--immutability)
 
