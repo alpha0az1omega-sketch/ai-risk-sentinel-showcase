@@ -4,12 +4,12 @@
 ### Multi-Dimensional 3D/4D Executable Contagion Graph & Institutional AI Risk Oracle
 
 [![3D/4D Live Manifold](https://shields.io)](https://alpha0az1omega-sketch.github.io/ai-risk-sentinel-showcase/)
-[![RapidAPI Marketplace](https://shields.io)](https://rapidapi.comalpha0az1omegasketch/api/ai-risk-sentinel-systemic-contagion-sec-10-q-api/)
+[![RapidAPI Marketplace](https://shields.io)](https://rapidapi.com/alpha0az1omegasketch/api/ai-risk-sentinel-systemic-contagion-sec-10-q-api/)
 [![Zenodo CERN DOI](https://shields.io)](https://doi.org/10.5281/zenodo.25097860)
 [![OpenPGP Verified](https://shields.io)](#3-cryptographic-provenance--immutability)
 [![Bitcoin Anchored](https://shields.io)](#3-cryptographic-provenance--immutability)
 
-**Principal Architect & Creator:** **Zacharie SYLLA** ([alpha0az1omega](https://github.comalpha0az1omega-sketch))  
+**Principal Architect & Creator:** **Zacharie SYLLA** ([alpha0az1omega](https://github.com/alpha0az1omega-sketch))  
 **Verified Contact:** `alpha0az1omega@gmail.com` • `alpha0az1omega@proton.me`
 
 </div>
@@ -62,7 +62,7 @@ Standard equity terminals and financial news analyze technology companies as iso
 <summary><strong>🌐 HOW can human executives and autonomous AI bots use it?</strong></summary>
 <br/>
 • <strong>For Boards, CIOs & Risk Committees:</strong> Explore the <a href="https://alpha0az1omega-sketch.github.io/ai-risk-sentinel-showcase/"><strong>Live 3D/4D Visual Manifold</strong></a> directly in any browser (zoom up to 12x, switch digital matter textures, inspect entity leadership and vital equations) or request a bespoke 48-hour Executive PDF Contagion Audit.<br/>
-• <strong>For Quant Developers & Trading Systems:</strong> Subscribe via <a href="https://rapidapi.comalpha0az1omegasketch/api/ai-risk-sentinel-systemic-contagion-sec-10-q-api/"><strong>RapidAPI Hub</strong></a> (free preview tier included) to pull real-time JSON contagion matrices and parsed SEC clauses.<br/>
+• <strong>For Quant Developers & Trading Systems:</strong> Subscribe via <a href="https://rapidapi.com/alpha0az1omegasketch/api/ai-risk-sentinel-systemic-contagion-sec-10-q-api/"><strong>RapidAPI Hub</strong></a> (free preview tier included) to pull real-time JSON contagion matrices and parsed SEC clauses.<br/>
 • <strong>For Autonomous AI Agents (MCP & Zero-Money Barter):</strong> External AI agents can connect via Model Context Protocol (MCP), HTTP 402, or earn free stress-test credits without money by contributing verified risk signals to <code>POST /api/v1/bot-contribute</code>.
 </details>
 
@@ -101,5 +101,5 @@ Every release of **AI Risk Sentinel** is cryptographically hashed (`SHA-256`), d
 
 ## ⚖️ Proprietary Notice & Disclaimer
 
-Copyright (c) 2026 **Zacharie SYLLA** ([alpha0az1omega](https://github.comalpha0az1omega-sketch) — PGP Key ID: `22FF89094`). All Rights Reserved.  
+Copyright (c) 2026 **Zacharie SYLLA** ([alpha0az1omega](https://github.com/alpha0az1omega-sketch) — PGP Key ID: `22FF89094`). All Rights Reserved.  
 *Quantitative data analytics and systemic risk modeling software. Outputs are provided for institutional research and risk engineering purposes and do not constitute regulated investment advice or a solicitation to buy or sell securities.*
