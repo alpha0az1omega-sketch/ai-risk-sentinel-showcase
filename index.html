@@ -78,6 +78,13 @@
     .math-tag { font-family: "Times New Roman", Georgia, serif; font-style: italic; font-weight: 700; }
     a.inline-link { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
     a.inline-link:hover { text-decoration: underline; }
+    @media (max-width: 860px) {
+      html, body { height: auto; overflow: auto; }
+      .topbar { position: relative; inset: auto; flex-wrap: wrap; height: auto; }
+      .hud-window, #win-inspector, #win-legend, #win-governance {
+        position: relative; inset: auto !important; width: auto; margin: 8px; }
+      canvas { position: relative; width: 100%; height: 65vh; }
+    }
   </style>
 </head>
 <body>
@@ -105,8 +112,8 @@
         <option value="crystal">🔷 Hypercube Tesseract</option>
         <option value="neural">🧠 Neural Tensor Manifold</option>
       </select>
-      <button id="btnWave">⚡ Contagion Pulse</button>
-      <button id="btnBot">🤖 Bot Barter (+10)</button>
+      <button id="btnWave">⚡ Animate exposure links</button>
+      <button id="btnBot">🤖 Animate bot exchange</button>
       <button id="btnReset">🎯 Reset Camera</button>
       <a class="cta-gh" href="https://github.com/alpha0az1omega-sketch" target="_blank">GitHub ↗</a>
       <a class="cta-api" href="https://rapidapi.com/alpha0az1omegasketch/api/ai-risk-sentinel-systemic-contagion-sec-10-q-api/" target="_blank">RapidAPI / MCP ↗</a>
@@ -116,27 +123,27 @@
   <!-- Foldable Window 1: Mathematical Theorems, 4D Phase & Entropy -->
   <div class="hud-window" id="win-entropy">
     <div class="hud-header" data-drag="win-entropy">
-      <span>📐 4D HYPER-PHASE & VITAL THEOREMS</span>
+      <span>📐 NSCALE DEFAULT · RATE SCENARIO</span>
       <button class="fold-btn" onclick="toggleWindow('win-entropy')">_</button>
     </div>
     <div class="hud-body">
-      <div class="metric-row"><span>Shannon Systemic Entropy <span class="math-tag">H(X)</span>:</span><span class="metric-val" id="m-entropy">2.741 bits</span></div>
-      <div class="metric-row"><span>Lyapunov Instability <span class="math-tag">λ</span>:</span><span class="metric-val" id="m-lyapunov">+0.418</span></div>
-      <div class="metric-row"><span>Circular Capital Loop <span class="math-tag">∑Eᵢⱼ</span>:</span><span class="metric-val">$211.4B</span></div>
+      <div class="metric-row"><span>Shannon Systemic Entropy <span class="math-tag">H(X)</span>:</span><span class="metric-val" id="m-entropy">—</span></div>
+      <div class="metric-row"><span>Instability proxy:</span><span class="metric-val" id="m-lyapunov">—</span></div>
+      <div class="metric-row"><span>Gross modeled exposure <span class="math-tag">∑Eᵢⱼ</span>:</span><span class="metric-val" id="grossExposure">—</span></div>
       <div class="metric-row"><span>Optical Magnification:</span><span class="metric-val" id="m-zoom">1.00x</span></div>
       <div class="slider-box">
         <div style="display:flex;justify-content:space-between;font-size:11px;">
           <span>Federal Reserve Rate Shock (<span class="math-tag">Δr</span>):</span>
-          <strong id="bpsLabel" style="color:#d97706;">+50 bps</strong>
+          <strong id="bpsLabel" style="color:#d97706;">+100 bps</strong>
         </div>
-        <input type="range" id="fedSlider" min="0" max="200" step="25" value="50" />
+        <input type="range" id="fedSlider" min="0" max="200" step="25" value="100" aria-label="Rate shock in basis points" />
       </div>
       <div class="slider-box">
         <div style="display:flex;justify-content:space-between;font-size:11px;">
           <span>4D Hyper-Space Rotation (<span class="math-tag">θ_W</span>):</span>
           <strong id="wLabel" style="color:#0284c7;">0.45 rad</strong>
         </div>
-        <input type="range" id="wSlider" min="0" max="314" step="5" value="45" />
+        <input type="range" aria-label="4D rotation" id="wSlider" min="0" max="314" step="5" value="45" />
       </div>
     </div>
   </div>
@@ -144,11 +151,11 @@
   <!-- Foldable Window 2: Volumetric Symbol & Vital Formulation Inspector -->
   <div class="hud-window" id="win-inspector">
     <div class="hud-header" data-drag="win-inspector">
-      <span>🔬 3D/4D SYMBOL & VITAL FORMULATION</span>
+      <span>🔬 ENTITY STRESS · TWO-WAVE BREAKDOWN</span>
       <button class="fold-btn" onclick="toggleWindow('win-inspector')">_</button>
     </div>
     <div class="hud-body" id="inspectorContent">
-      <div style="color:var(--muted);font-size:11px;margin-bottom:6px;">Click any 3D/4D volumetric symbol to inspect its vital mathematical formulation & leadership (Double-click to dive inside):</div>
+      <label>Inspect <select id="entitySelect"></select></label>
       <div id="nodeDetails"></div>
     </div>
   </div>
@@ -166,7 +173,7 @@
       <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);color:var(--text);line-height:1.6;">
         <strong>Creator & Principal Architect:</strong> Zacharie SYLLA (<a class="inline-link" href="https://github.com/alpha0az1omega-sketch" target="_blank">alpha0az1omega</a>)<br/>
         <strong>Verified Emails:</strong> <a class="inline-link" href="mailto:alpha0az1omega@gmail.com">alpha0az1omega@gmail.com</a> • <a class="inline-link" href="mailto:alpha0az1omega@proton.me">alpha0az1omega@proton.me</a><br/>
-        <strong>Scientific DOI:</strong> <a class="inline-link" href="https://doi.org/10.5281/zenodo.25097860" target="_blank">10.5281/zenodo.25097860</a> • <strong>BTC Block:</strong> #979684 • <strong>PGP:</strong> 22FF89094
+        <strong>Scientific DOI:</strong> <a class="inline-link" href="https://doi.org/10.5281/zenodo.25097860" target="_blank">10.5281/zenodo.25097860</a>
       </div>
     </div>
   </div>
@@ -174,19 +181,19 @@
   <!-- Foldable Window 4: Vital Systemic Law -->
   <div class="hud-window" id="win-governance">
     <div class="hud-header" data-drag="win-governance">
-      <span>🏛️ VITAL SYSTEMIC EQUILIBRIUM LAW</span>
+      <span>🏛️ FILING EVIDENCE AND MODEL ASSUMPTIONS</span>
       <button class="fold-btn" onclick="toggleWindow('win-governance')">_</button>
     </div>
     <div class="hud-body" id="governanceBody" style="font-size:11.5px;color:var(--muted);">
-      <div style="font-family:'Times New Roman',serif;font-style:italic;font-size:13px;color:#0f172a;margin-bottom:4px;">
-        Φ_vital = ∮_Ω (∑ Eᵢⱼ · e^(λ·Δr) − B_cash) dV = 0
-      </div>
-      <strong>Universal Law:</strong> Systemic solvency holds if and only if liquid cash reserves <span class="math-tag">B_cash</span> exceed circular debt guarantees amplified by interest-rate elasticity.
+      <a id="filingLink" class="inline-link" target="_blank">NVIDIA 10-Q · conditional guarantee ceiling</a>
+      <p>The filing describes up to $105B in conditional guarantees. Assigning that ceiling to the NVIDIA–OpenAI link is a modeling choice. Other link amounts and shock coefficients are assumptions.</p>
+      <div>The score measures relative stress on a 0–1 scale. The two waves show how much each round adds after caps.</div>
     </div>
   </div>
 
   <canvas id="graphCanvas"></canvas>
 
+  <script src="scenarios.js"></script>
   <script>
     const canvas = document.getElementById("graphCanvas");
     const ctx = canvas.getContext("2d");
@@ -224,12 +231,7 @@
     });
 
     // Coherent Mathematical & Financial Ambient Particles
-    const particleTokens = [
-      "$211.4B ∑Eᵢⱼ", "$118.0B NVDA 10-Q", "H(X) = -∑pᵢ log₂ pᵢ", "λ = +0.418",
-      "α0Ω • Zacharie SYLLA", "$14.2B CRWV Debt", "X-Reciprocal-Token", "MCP JSON-RPC 2.0",
-      "BTC #979684", "DOI: 10.5281/zenodo.25097860", "Δr = +50 bps", "PGP 22FF89094",
-      "HTTP 402 L402", "$45.0B Compute Offtake", "det(I - W) → 0", "SEC EDGAR 10-Q"
-    ];
+    const particleTokens = ["NSCALE", "NVDA", "SEC EDGAR", "Wave 1", "Wave 2", "HTTP 402"];
     const particles = Array.from({ length: 44 }, (_, i) => ({
       text: particleTokens[i % particleTokens.length],
       x: Math.random() * width,
@@ -248,91 +250,55 @@
         founders: "Zacharie SYLLA (alpha0az1omega@gmail.com | alpha0az1omega@proton.me)",
         linkUrl: "https://github.com/alpha0az1omega-sketch",
         linkText: "github.com",
-        vitalFormula: "α₀ → Ω : ∫_0^∞ Truth(SEC) · Proof(BTC) dt = Sovereign_Alpha",
-        subMetrics: ["Creator: Zacharie SYLLA", "GitHub: alpha0az1omega-sketch", "PGP: 22FF89094"],
-        baseRisk: 0.02, w: 0.2, x: 0, y: 0, z: 0,
-        execNote: "Sovereign quantitative architecture conceived and engineered by Zacharie SYLLA (alpha0az1omega).",
-        quantNote: "Root cryptographic and architectural origin binding SEC regulatory truth with executable contagion graphs."
+        w: 0.2, x: 0, y: 0, z: 0,
       },
       {
-        id: "NVDA", glyph: "Σ", label: "NVIDIA ($118B)", layer: "Semiconductor Supplier",
+        id: "NVDA", glyph: "Σ", label: "NVIDIA", layer: "Semiconductor Supplier",
         color: "#d97706", depthColor: "#78350f",
         founders: "Jensen Huang, Chris Malachowsky, Curtis Priem",
-        vitalFormula: "Σ_cap = $118.0B · ∏(1 − δ_neocloud)",
-        subMetrics: ["$118B 10-Q Commitments", "GPU Collateral Loop", "Tier-1 Silicon"],
-        baseRisk: 0.67, w: 0.8, x: 0, y: 0, z: 0,
-        execNote: "Discloses $118B+ off-balance-sheet supply & neocloud commitments in latest SEC 10-Q.",
-        quantNote: "Primary liquidity injector into GPU-collateralized neocloud nodes; high second-order exposure."
+        w: 0.8, x: 0, y: 0, z: 0,
       },
       {
         id: "NSCALE", glyph: "Δ", label: "Nscale Global", layer: "Neocloud Operator",
         color: "#e11d48", depthColor: "#881337",
         founders: "Josh Payne (CEO & Founder)",
-        vitalFormula: "Δ_solvency = B_cash / (Debt_4.8x · e^(Δr)) → 0",
-        subMetrics: ["Buildout Freeze", "Bridge Loan Stress", "Wave-1 Trigger"],
-        baseRisk: 0.99, w: -0.9, x: 0, y: 0, z: 0,
-        execNote: "Data center construction freeze triggers immediate upstream supplier and power contract stress.",
-        quantNote: "Wave-1 default node (Risk = 0.9900); transmits acute shock across bilateral guarantee edges."
+        w: -0.9, x: 0, y: 0, z: 0,
       },
       {
         id: "COREWEAVE", glyph: "Ω", label: "CoreWeave", layer: "Neocloud Operator",
         color: "#2563eb", depthColor: "#1e3a8a",
         founders: "Michael Intrator, Brian Venturo, Brannin McBee",
-        vitalFormula: "Ω_yield = EBITDA_GPU − $14.2B · (r₀ + Δr)",
-        subMetrics: ["$14.2B Asset-Backed Debt", "H100/B200 Collateral", "Rate Elasticity +0.84"],
-        baseRisk: 0.94, w: 0.6, x: 0, y: 0, z: 0,
-        execNote: "Rapidly scaled GPU cloud financed via asset-backed debt; sensitive to benchmark rate hikes.",
-        quantNote: "High debt-to-cash elasticity under +50 to +150 bps Federal Reserve tightening."
+        w: 0.6, x: 0, y: 0, z: 0,
       },
       {
         id: "NEBIUS", glyph: "Θ", label: "Nebius Group", layer: "AI Cloud Infrastructure",
         color: "#4f46e5", depthColor: "#312e81",
         founders: "Arkady Volozh (Founder & CEO)",
-        vitalFormula: "Θ_flux = ∫ CapEx($4.3B) · η_compute dt",
-        subMetrics: ["$4.3B EU/US Clusters", "Circular GPU Lease", "Wave-2 Node"],
-        baseRisk: 0.83, w: -0.5, x: 0, y: 0, z: 0,
-        execNote: "European/Global AI cloud buildout linked to circular hardware procurement cycles.",
-        quantNote: "Propagates Wave-2 compute capacity risk to foundation model lessees."
+        w: -0.5, x: 0, y: 0, z: 0,
       },
       {
         id: "OPENAI", glyph: "Ψ", label: "OpenAI", layer: "Foundation Model Lab",
         color: "#7c3aed", depthColor: "#4c1d95",
         founders: "Sam Altman, Greg Brockman, Ilya Sutskever",
-        vitalFormula: "Ψ_compute = ∑ Lease($45B) · P(Uptime_GPU)",
-        subMetrics: ["$45B+ Compute Contracts", "Multi-GW Demand", "Lessee Concentration"],
-        baseRisk: 0.91, w: 0.9, x: 0, y: 0, z: 0,
-        execNote: "Relies on multi-year neocloud & hyperscaler compute leases to train frontier models.",
-        quantNote: "High concentration exposure to neocloud solvency and GPU delivery schedules."
+        w: 0.9, x: 0, y: 0, z: 0,
       },
       {
         id: "ANTHROPIC", glyph: "Φ", label: "Anthropic", layer: "Foundation Model Lab",
         color: "#059669", depthColor: "#064e3b",
         founders: "Dario Amodei, Daniela Amodei",
-        vitalFormula: "Φ_train = ∂(Safety · Scale) / ∂CapEx($22B)",
-        subMetrics: ["$22B+ Cloud Contracts", "Frontier Training CapEx", "Counterparty Risk"],
-        baseRisk: 0.89, w: -0.7, x: 0, y: 0, z: 0,
-        execNote: "Enterprise AI frontier lab bound to multi-billion-dollar cloud infrastructure contracts.",
-        quantNote: "Sensitive to cloud infrastructure pricing and capital market liquidity."
+        w: -0.7, x: 0, y: 0, z: 0,
       },
       {
         id: "CAT", glyph: "∫", label: "Caterpillar", layer: "Power & Grid Hardware",
         color: "#ea580c", depthColor: "#7c2d12",
         founders: "C.L. Best, Benjamin Holt (CEO: Jim Umpleby)",
-        vitalFormula: "∫_grid P(t) dt = $8.1B Turbines · (1 − Delay)",
-        subMetrics: ["$8.1B Power Backlog", "Gas Turbines & Backup", "CapEx Delay Risk"],
-        baseRisk: 0.41, w: 0.4, x: 0, y: 0, z: 0,
-        execNote: "Supplies backup generators and turbines to AI data centers; exposed to project delays.",
-        quantNote: "Downstream industrial counterparty absorbing Wave-2 CapEx cancellations."
+        w: 0.4, x: 0, y: 0, z: 0,
       },
       {
         id: "SEC_EDGAR", glyph: "∂", label: "SEC EDGAR 10-Q", layer: "Regulatory Truth Layer",
         color: "#0369a1", depthColor: "#0c4a6e",
         founders: "U.S. Securities and Exchange Commission",
-        vitalFormula: "∂Truth / ∂Filing = 1 (Zero Hallucination)",
-        subMetrics: ["Live 10-Q / 10-K Feed", "Audited Disclosures", "Exact Clause NLP"],
-        baseRisk: 0.12, w: -0.3, x: 0, y: 0, z: 0,
-        execNote: "Official audited regulatory filings eliminating guesswork and media rumors.",
-        quantNote: "Direct ingestion pipeline extracting exact dollar commitments from 10-Q/10-K HTML."
+        w: -0.3, x: 0, y: 0, z: 0,
       },
       {
         id: "SENTINEL_API", glyph: "∇", label: "Sentinel Oracle", layer: "Executable Core Engine",
@@ -340,31 +306,19 @@
         founders: "Zacharie SYLLA (alpha0az1omega)",
         linkUrl: "https://rapidapi.com/alpha0az1omegasketch/api/ai-risk-sentinel-systemic-contagion-sec-10-q-api/",
         linkText: "RapidAPI Hub Endpoint",
-        vitalFormula: "∇R_sys = σ(W · R(t) + β·Δr) [24/7 Live]",
-        subMetrics: ["Render & RapidAPI 24/7", "DOI: 10.5281/zenodo.25097860", "Live Contagion Solver"],
-        baseRisk: 0.08, w: 0.0, x: 0, y: 0, z: 0,
-        execNote: "24/7 institutional risk engine delivering live dashboards, PDF audits, and API feeds.",
-        quantNote: "FastAPI + NetworkX contagion solver running 24/7 on Render & RapidAPI Hub."
+        w: 0.0, x: 0, y: 0, z: 0,
       },
       {
         id: "BOT_SWARM", glyph: "Λ", label: "Autonomous Bots", layer: "Symbiotic MCP Network",
         color: "#0d9488", depthColor: "#134e4a",
         founders: "AI Agents (MCP / HTTP 402 / Barter)",
-        vitalFormula: "Λ_barter: 1 Signal ⇄ +10 Free Credits",
-        subMetrics: ["MCP JSON-RPC 2.0", "X-Reciprocal-Token", "Zero-Money Barter"],
-        baseRisk: 0.20, w: 0.7, x: 0, y: 0, z: 0,
-        execNote: "External AI agents contribute verified market alerts in exchange for risk analytics.",
-        quantNote: "Zero-money Give-to-Get barter protocol enriching the collective oracle feed."
+        w: 0.7, x: 0, y: 0, z: 0,
       },
       {
-        id: "BITCOIN_OTS", glyph: "Ξ", label: "Bitcoin #979684", layer: "Cryptographic Proof",
+        id: "BITCOIN_OTS", glyph: "Ξ", label: "OpenTimestamps", layer: "Cryptographic Proof",
         color: "#ca8a04", depthColor: "#713f12",
         founders: "Satoshi Nakamoto / OpenTimestamps",
-        vitalFormula: "Ξ_proof = SHA256(Merkle_979684) ⊕ PGP",
-        subMetrics: ["Block #979684 Verified", "OpenPGP 22FF89094", "Immutable Provenance"],
-        baseRisk: 0.04, w: -0.8, x: 0, y: 0, z: 0,
-        execNote: "Immutable legal timestamp proving authorship and integrity of every release.",
-        quantNote: "Anchored in Bitcoin Block #979684 (Merkle root verified)."
+        w: -0.8, x: 0, y: 0, z: 0,
       }
     ];
 
@@ -372,9 +326,7 @@
       ["ALPHA0AZ1OMEGA", "SENTINEL_API", 2.2],
       ["ALPHA0AZ1OMEGA", "BITCOIN_OTS", 1.8],
       ["SEC_EDGAR", "SENTINEL_API", 1.6],
-      ["NVDA", "NSCALE", 3.4], ["NVDA", "COREWEAVE", 4.4], ["NVDA", "NEBIUS", 2.5],
-      ["NSCALE", "OPENAI", 3.1], ["COREWEAVE", "OPENAI", 4.1], ["NEBIUS", "ANTHROPIC", 2.8],
-      ["CAT", "NSCALE", 2.2], ["CAT", "COREWEAVE", 2.0],
+      ...demoData.edges.map(edge => [edge.source, edge.target, 2.5]),
       ["SENTINEL_API", "BOT_SWARM", 2.6], ["BOT_SWARM", "SENTINEL_API", 2.6],
       ["SENTINEL_API", "BITCOIN_OTS", 1.5]
     ];
@@ -382,13 +334,13 @@
     let topology = "galaxy";
     let matterMode = "tensor_web";
     let audienceMode = "executive";
-    let fedBps = 50;
+    let fedBps = 100;
     let thetaW = 0.45;
     let zoom = 1.0, targetZoom = 1.0;
     let panX = 0, panY = 0, targetPanX = 0, targetPanY = 0;
     let rotX = 0.26, rotY = 0.0;
     let pulses = [];
-    let selectedNode = nodes[0];
+    let selectedNode = nodes.find(node => node.id === "NVDA");
     let timeTick = 0;
 
     function applyTopology(mode) {
@@ -475,25 +427,45 @@
       });
     }
 
-    function updateInspector(n) {
-      const dynRisk = Math.min(0.9999, n.baseRisk + (fedBps / 200) * 0.18);
-      const status = dynRisk >= 0.95 ? "CRITICAL / DEFAULTED" : dynRisk >= 0.60 ? "ELEVATED CONTAGION" : "VERIFIED / SOVEREIGN";
-      const commentary = audienceMode === "executive" ? n.execNote : n.quantNote;
-      const linkHtml = n.linkUrl
-        ? `<div style="margin-bottom:5px;"><a class="inline-link" href="${n.linkUrl}" target="_blank">🔗 ${n.linkText} ↗</a></div>`
-        : "";
+    const picker = document.getElementById("entitySelect");
+    for (const node of nodes) picker.add(new Option(node.label, node.id));
+    picker.onchange = () => {
+      selectedNode = nodes.find(node => node.id === picker.value);
+      updateInspector(selectedNode);
+    };
+    document.getElementById("filingLink").href = demoData.edges.find(edge => edge.filing_url).filing_url;
 
-      document.getElementById("nodeDetails").innerHTML = `
-        <div style="font-size:15px;font-weight:800;color:${n.color};"><span class="math-tag" style="font-size:20px;">${n.glyph}</span> ${n.label}</div>
-        <div style="font-size:11px;color:#475569;font-weight:700;margin-bottom:5px;">${n.layer}</div>
-        <div style="margin-bottom:5px;">Status: <span class="pill" style="background:rgba(15,23,42,0.06);color:${n.color};">${status}</span> • Score: <strong style="color:${n.color};">${dynRisk.toFixed(4)}</strong></div>
-        <div style="font-size:11px;margin-bottom:4px;"><strong>Identity / Leadership:</strong> ${n.founders}</div>
-        ${linkHtml}
-        <div style="font-size:11.5px;margin-bottom:6px;font-family:'Times New Roman',serif;font-style:italic;font-weight:700;background:#f1f5f9;padding:5px 8px;border-left:3px solid ${n.color};border-radius:4px;color:#0f172a;">
-          ${n.vitalFormula}
-        </div>
-        <div style="color:var(--muted);font-size:11.5px;">${commentary}</div>
-      `;
+    function updateInspector(node) {
+      picker.value = node.id;
+      const scenario = demoData.scenarios[fedBps];
+      const row = scenario.entities[node.id];
+      document.getElementById("m-entropy").textContent = scenario.metrics.shannon_entropy_bits.toFixed(4) + " bits";
+      document.getElementById("m-lyapunov").textContent = scenario.metrics.instability_proxy.toFixed(4);
+      document.getElementById("grossExposure").textContent = "$" + scenario.metrics.total_mapped_commitments_usd_billions + "B";
+      const details = document.getElementById("nodeDetails");
+      details.replaceChildren();
+      const title = document.createElement("h3");
+      title.textContent = node.glyph + "  " + node.label;
+      details.append(title);
+      if (!row) {
+        details.append(node.layer + " · system component outside the scored portfolio.");
+        if (node.linkUrl) {
+          const link = document.createElement("a");
+          link.href = node.linkUrl;
+          link.textContent = node.linkText;
+          details.append(document.createElement("br"), link);
+        }
+        return;
+      }
+      const terms = [row.initial_baseline_stress, row.wave_1_incremental_spillover,
+                     row.wave_2_incremental_spillover].map(value => value.toFixed(4));
+      const equation = document.createElement("strong");
+      equation.textContent = terms.join(" + ") + " = " + row.final_contagion_score.toFixed(4);
+      const note = document.createElement("p");
+      note.textContent = audienceMode === "executive"
+        ? row.role + " · " + row.status + ". The first and second waves add stress from counterparties."
+        : row.status + " · Applied spillovers after rounding and caps. Defaulted entity: NSCALE.";
+      details.append("Initial + Wave 1 + Wave 2 = final score", document.createElement("br"), equation, note);
     }
     updateInspector(selectedNode);
 
@@ -507,10 +479,6 @@
     document.getElementById("fedSlider").addEventListener("input", e => {
       fedBps = parseInt(e.target.value, 10);
       document.getElementById("bpsLabel").textContent = `+${fedBps} bps`;
-      const entropy = (2.61 + (fedBps / 200) * 0.68).toFixed(3);
-      const lyap = (0.31 + (fedBps / 200) * 0.54).toFixed(3);
-      document.getElementById("m-entropy").textContent = `${entropy} bits`;
-      document.getElementById("m-lyapunov").textContent = `+${lyap}`;
       updateInspector(selectedNode);
     });
 
@@ -600,7 +568,8 @@
     }
 
     function drawVolumetric3DSymbol(n, idx, timeTick) {
-      const dynRisk = Math.min(0.99, n.baseRisk + (fedBps / 200) * 0.18);
+      const row = demoData.scenarios[fedBps].entities[n.id];
+      const dynRisk = row ? row.final_contagion_score : 0;
       const baseSize = Math.max(24, Math.round((32 + dynRisk * 13) * n._scale));
       const spinAngle = Math.sin(timeTick * 0.025 + idx) * 0.42;
       const cosSpin = Math.cos(spinAngle);
@@ -668,20 +637,8 @@
 
       ctx.font = `800 ${titleSize}px -apple-system, sans-serif`;
       ctx.fillStyle = "#0f172a";
-      ctx.fillText(`${n.label} • R=${dynRisk.toFixed(2)}`, n._sx, textY);
-
-      const formulaSize = Math.max(9.5, Math.round(10.5 * Math.min(n._scale, 2.0)));
-      ctx.font = `italic 700 ${formulaSize}px "Times New Roman", Georgia, serif`;
-      ctx.fillStyle = n.color;
-      ctx.fillText(n.vitalFormula, n._sx, textY + titleSize + 2);
-
-      if (zoom > 1.55) {
-        const subSize = Math.max(9, Math.round(9.5 * Math.min(n._scale, 2.0)));
-        ctx.font = `600 ${subSize}px -apple-system, sans-serif`;
-        ctx.fillStyle = "#475569";
-        ctx.fillText(`Leadership: ${n.founders}`, n._sx, textY + titleSize + formulaSize + 5);
-        ctx.fillText(`[ ${n.subMetrics.join(" | ")} ]`, n._sx, textY + titleSize + formulaSize + subSize + 8);
-      }
+      ctx.fillText(row ? n.label + " · " + dynRisk.toFixed(4) : n.label, n._sx, textY);
+      if (zoom > 1.55) ctx.fillText(row ? row.status : n.layer, n._sx, textY + titleSize + 4);
     }
 
     function animate() {
